@@ -1,0 +1,38 @@
+replicaCount: 2
+image:
+  repository: roy35/django-project-ostad
+  tag: v1.0
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+service:
+  type: LoadBalancer
+  port: 8080
+ingress:
+  enabled: false
+  className: nginx
+  annotations: {}
+  hosts:
+    - host: django.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources:
+  requests:
+    cpu: "250m"
+    memory: "512Mi"
+  limits:
+    cpu: "500m"
+    memory: "1Gi"
+
+env:
+  DJANGO_DEBUG: "False"
+
+secretEnv:
+  DJANGO_SECRET_KEY: "replace_with_secure_key"
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
